@@ -79,7 +79,6 @@ actual fun PlatformFileSaver(
         buttonColor = buttonColor,
         leadingIcon = leadingIcon,
         leadingIconTint = leadingIconTint,
-        toolTip = toolTip,
     ) {
         launcher.launch(suggestedFileName)
     }

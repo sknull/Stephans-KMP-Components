@@ -83,7 +83,6 @@ actual fun PlatformFileChooser(
         buttonColor = buttonColor,
         leadingIcon = leadingIcon,
         leadingIconTint = leadingIconTint,
-        toolTip = toolTip,
     ) {
         launcher.launch("*/*")
     }

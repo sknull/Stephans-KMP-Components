@@ -77,7 +77,6 @@ actual fun PlatformFileSaver(
         shape = buttonShape,
         leadingIcon = leadingIcon,
         leadingIconTint = leadingIconTint,
-        toolTip = toolTip,
     ) {
         val result = chooser.showOpenDialog(null)
         if (result == JFileChooser.APPROVE_OPTION) {

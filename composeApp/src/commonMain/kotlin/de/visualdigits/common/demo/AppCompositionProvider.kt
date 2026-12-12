@@ -19,6 +19,8 @@ import de.visualdigits.common.domain.model.form.LocalFormFieldResources
 import de.visualdigits.common.domain.model.form.LocalFormResources
 import de.visualdigits.common.domain.model.form.dateDefaultColors
 import de.visualdigits.common.domain.model.form.timeDefaultColors
+import de.visualdigits.common.domain.model.lcars.common.LcarsResources
+import de.visualdigits.common.domain.model.lcars.common.LocalLcarsResources
 import de.visualdigits.common.domain.model.ui.UiText
 import de.visualdigits.common.presentation.components.util.LocalSwitchColors
 import de.visualdigits.common.presentation.components.util.switchBoxColors
@@ -103,6 +105,11 @@ fun AppCompositionProvider(
         labelCancel = UiText.DynamicString("Cancel")
     )
 
+    val lcarsResources = LcarsResources(
+        labelStyle = MaterialTheme.typography.labelMedium,
+        buttonLabelStyle = MaterialTheme.typography.labelSmall
+    )
+
     CompositionLocalProvider(
         LocalFormResources provides formResource,
         LocalFormFieldResources provides formFieldResources,
@@ -110,7 +117,8 @@ fun AppCompositionProvider(
         LocalPlatformScrollbarStyle provides platformScrollbarStyle,
         LocalFileChooserResources provides fileChooserResources,
         LocalSwitchColors provides switchColors,
-        LocalDateTimeFieldResources provides dateTimeFieldResources
+        LocalDateTimeFieldResources provides dateTimeFieldResources,
+        LocalLcarsResources provides lcarsResources
     ) {
         content()
     }

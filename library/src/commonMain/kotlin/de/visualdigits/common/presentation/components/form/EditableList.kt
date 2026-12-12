@@ -156,7 +156,6 @@ fun <K : FieldKey<K>, FK : FieldKey<FK>> EditableList(
                                     padding = 0.dp,
                                     leadingIcon = editableListResources.iconEdit?.let { r -> painterResource(r) },
                                     leadingIconTint = formFieldResources.iconTint,
-                                    toolTip = editableListResources.toolTipEdit.asString(),
                                     width = 30.dp,
                                     height = 30.dp,
                                     onClick = {
@@ -171,7 +170,6 @@ fun <K : FieldKey<K>, FK : FieldKey<FK>> EditableList(
                                     padding = 0.dp,
                                     leadingIcon = editableListResources.iconDelete?.let { r -> painterResource(r) },
                                     leadingIconTint = formFieldResources.iconTint,
-                                    toolTip = editableListResources.toolTipDelete.asString(),
                                     width = 30.dp,
                                     height = 30.dp,
                                     enabled = allowDelete,
@@ -249,7 +247,6 @@ fun <K : FieldKey<K>, FK : FieldKey<FK>> EditableList(
                 },
                 confirmButton = {
                     IndicatorButton(
-                        toolTip = editableListResources.labelOk.asString(),
                         width = 50.dp,
                         height = 50.dp,
                         buttonColor = formResources.buttonColor,
@@ -273,7 +270,6 @@ fun <K : FieldKey<K>, FK : FieldKey<FK>> EditableList(
                 },
                 dismissButton = {
                     IndicatorButton(
-                        toolTip = editableListResources.labelCancel.asString(),
                         width = 50.dp,
                         height = 50.dp,
                         buttonColor = formResources.buttonColor,

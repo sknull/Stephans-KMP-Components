@@ -38,7 +38,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import de.visualdigits.common.presentation.components.PlatformToolTip
 import de.visualdigits.common.presentation.components.modifier.indicator
 import de.visualdigits.common.presentation.components.modifier.ledRing
 import de.visualdigits.common.presentation.components.platformFocus
@@ -57,7 +56,6 @@ fun IndicatorButton(
     textColorDisabled: Color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.2f),
     textStyle: TextStyle = MaterialTheme.typography.labelMedium,
     textAlign: TextAlign = TextAlign.Center,
-    toolTip: String? = null,
     width: Dp = 160.dp,
     height: Dp = 50.dp,
     padding: Dp = 5.dp,
@@ -65,6 +63,7 @@ fun IndicatorButton(
     buttonColor: Color? = MaterialTheme.colorScheme.surface,
     indicatorPosition: Alignment? = null,
     indicatorColor: Color? = null,
+    indicatorColorUnselected: Color = Color(0xff555555),
     flatLook: Boolean = true,
     horizontalColors: List<Color>? = null,
     hoverColor: Color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.2f),
@@ -121,6 +120,7 @@ fun IndicatorButton(
                 shape = shape,
                 buttonColor = buttonColor,
                 ringColor = indicatorColor,
+                ringColorUnselected = indicatorColorUnselected,
                 flatLook = flatLook,
                 hoverColor = hoverColor,
                 horizontalColors = horizontalColors,
@@ -132,13 +132,14 @@ fun IndicatorButton(
             .indicator(
                 width = width,
                 height = height,
-                shape = shape,
-                buttonColor = buttonColor,
                 indicatorPosition = indicatorPosition,
+                buttonColor = buttonColor,
                 indicatorColor = indicatorColor,
+                indicatorColorUnselected = indicatorColorUnselected,
                 flatLook = flatLook,
                 hoverColor = hoverColor,
                 horizontalColors = horizontalColors,
+                shape = shape,
                 isSelected = selected,
                 isHovered = isHovered
             )
@@ -149,59 +150,51 @@ fun IndicatorButton(
         contentAlignment = Alignment.Center
     ) {
         val paddings = calculatePaddings(indicatorPosition, padding, paddingValues)
-        PlatformToolTip(
-            text = toolTip,
-            space = space,
-            backgroundColor = MaterialTheme.colorScheme.surfaceContainerLowest,
-            shape = MaterialTheme.shapes.small,
-            content = {
-                Row(
-                    modifier = textModifier
-                        .padding(top = paddings[0], end = paddings[1], bottom = paddings[2], start = paddings[3]),
-                    horizontalArrangement = horizontalArrangement,
-                    verticalAlignment = verticalAlignment,
-                ) {
-                    if (hasLeadingIcon) {
-                        Icon(
-                            modifier = leadingIconModifier,
-                            painter = leadingIcon,
-                            contentDescription = null,
-                            tint = if (enabled) if (isHovered) leadingIconTintHovered else leadingIconTint else leadingIconTintDisabled
-                        )
-                        if (hasContent) Spacer(Modifier.width(space))
-                    } else if (leadingImage != null) {
-                        leadingImage()
-                        if (hasContent) Spacer(Modifier.width(space))
-                    }
-
-                    if (text?.isNotEmpty() == true) {
-                        Text(
-                            modifier = Modifier
-                                .weight(1f),
-                            text = text,
-                            textAlign = textAlign,
-                            maxLines = maxLines,
-                            overflow = if (maxLines == 1) TextOverflow.Ellipsis else TextOverflow.Clip,
-                            softWrap = maxLines > 1,
-                            style = textStyle,
-                            color = if (enabled) textColor else textColorDisabled,
-                        )
-                    } else if (content != null) {
-                        content()
-                    }
-
-                    if (hasTrailingIcon) {
-                        if (hasContent || hasLeadingIcon) Spacer(Modifier.width(space))
-                        Icon(
-                            modifier = trailingIconModifier,
-                            painter = trailingIcon,
-                            contentDescription = null,
-                            tint = if (enabled) if(isHovered) trailingIconTintHovered else trailingIconTint else trailingIconTintDisabled
-                        )
-                    }
-                }
+        Row(
+            modifier = textModifier
+                .padding(top = paddings[0], end = paddings[1], bottom = paddings[2], start = paddings[3]),
+            horizontalArrangement = horizontalArrangement,
+            verticalAlignment = verticalAlignment,
+        ) {
+            if (hasLeadingIcon) {
+                Icon(
+                    modifier = leadingIconModifier,
+                    painter = leadingIcon,
+                    contentDescription = null,
+                    tint = if (enabled) if (isHovered) leadingIconTintHovered else leadingIconTint else leadingIconTintDisabled
+                )
+                if (hasContent) Spacer(Modifier.width(space))
+            } else if (leadingImage != null) {
+                leadingImage()
+                if (hasContent) Spacer(Modifier.width(space))
             }
-        )
+
+            if (text?.isNotEmpty() == true) {
+                Text(
+                    modifier = Modifier
+                        .weight(1f),
+                    text = text,
+                    textAlign = textAlign,
+                    maxLines = maxLines,
+                    overflow = if (maxLines == 1) TextOverflow.Ellipsis else TextOverflow.Clip,
+                    softWrap = maxLines > 1,
+                    style = textStyle,
+                    color = if (enabled) textColor else textColorDisabled,
+                )
+            } else if (content != null) {
+                content()
+            }
+
+            if (hasTrailingIcon) {
+                if (hasContent || hasLeadingIcon) Spacer(Modifier.width(space))
+                Icon(
+                    modifier = trailingIconModifier,
+                    painter = trailingIcon,
+                    contentDescription = null,
+                    tint = if (enabled) if(isHovered) trailingIconTintHovered else trailingIconTint else trailingIconTintDisabled
+                )
+            }
+        }
     }
 }
 

@@ -20,6 +20,7 @@ fun Modifier.ledRing(
     borderSize: Dp = 1.dp,
     ringSize: Dp = 5.dp,
     ringColor: Color? = null,
+    ringColorUnselected: Color = Color(0xff555555),
     buttonColor: Color? = null,
     flatLook: Boolean = false,
     hoverColor: Color = Color.White.copy(alpha = 0.2f),
@@ -30,7 +31,6 @@ fun Modifier.ledRing(
     isHovered: Boolean = false
 ): Modifier {
     return drawWithCache {
-        val d = density
         val widthPx = if (width == Dp.Unspecified) size.width else width.toPx()
         val heightPx = if (height == Dp.Unspecified) size.height else height.toPx()
         val ringWidth = ringSize.toPx()
@@ -64,7 +64,7 @@ fun Modifier.ledRing(
         } else if (isSelected) {
             ringColor
         } else {
-            Color(0xff555555)
+            ringColorUnselected
         }
         val ringOverlayBrush = Brush.verticalGradient(
             colorStops = arrayOf(

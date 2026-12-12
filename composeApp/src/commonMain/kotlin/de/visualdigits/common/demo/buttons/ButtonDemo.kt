@@ -22,7 +22,6 @@ fun ButtonDemo() {
             textColor = Color.White,
             buttonColor = Color(0xff333333),
             flatLook = false,
-            toolTip = "Hello",
             width = 220.dp,
             height = 80.dp,
             indicatorPosition = Alignment.Center,

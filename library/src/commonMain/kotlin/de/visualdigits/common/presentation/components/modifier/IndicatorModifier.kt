@@ -23,6 +23,7 @@ fun Modifier.indicator(
     indicatorPosition: Alignment? = null,
     buttonColor: Color? = null,
     indicatorColor: Color? = null,
+    indicatorColorUnselected: Color = Color(0xff555555),
     flatLook: Boolean = false,
     hoverColor: Color = Color.White.copy(alpha = 0.2f),
     horizontalColors: List<Color>? = null,
@@ -86,7 +87,7 @@ fun Modifier.indicator(
         } else if (isSelected) {
             indicatorColor
         } else {
-            Color(0xff555555)
+            indicatorColorUnselected
         }
 
         val indicatorBevelOutline = when (indicatorPosition) {

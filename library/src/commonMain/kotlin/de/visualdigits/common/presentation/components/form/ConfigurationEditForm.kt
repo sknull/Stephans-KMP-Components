@@ -144,7 +144,6 @@ fun <K : FieldKey<K>, FK : FieldKey<FK>> ConfigurationEditForm(
                     }
 
                     IndicatorButton(
-                        toolTip = formResources.tooltipCancel?.asString(),
                         width = 50.dp,
                         height = 50.dp,
                         buttonColor = formResources.buttonColor,
@@ -155,7 +154,6 @@ fun <K : FieldKey<K>, FK : FieldKey<FK>> ConfigurationEditForm(
                     )
 
                     IndicatorButton(
-                        toolTip = formResources.tooltipOk?.asString(),
                         width = 50.dp,
                         height = 50.dp,
                         buttonColor = formResources.buttonColor,
