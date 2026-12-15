@@ -1,6 +1,5 @@
 package de.visualdigits.common.presentation.components.container
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -41,6 +40,7 @@ fun FlexibleSearchBar(
     iconClose: Painter,
     iconDelete: Painter,
     iconSearch: Painter,
+    iconTint: Color = MaterialTheme.colorScheme.onSurface,
     space: Dp = 8.dp,
     searchText: String,
     isLargeScreen: Boolean,
@@ -86,7 +86,7 @@ fun FlexibleSearchBar(
                                     },
                                 painter = iconSearch,
                                 contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurface
+                                tint = iconTint
                             )
                         },
                         trailingIcon = {
@@ -98,7 +98,7 @@ fun FlexibleSearchBar(
                                     Icon(
                                         painter = iconDelete,
                                         contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onSurface
+                                        tint = iconTint
                                     )
                                 }
                             }
@@ -152,7 +152,7 @@ fun FlexibleSearchBar(
                                 },
                             painter = iconSearch,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurface
+                            tint = iconTint
                         ) },
                         trailingIcon = {
                             if (expanded) {
@@ -163,7 +163,7 @@ fun FlexibleSearchBar(
                                     Icon(
                                         painter = iconClose,
                                         contentDescription = null,
-                                        tint = MaterialTheme.colorScheme.onSurface
+                                        tint = iconTint
                                     )
                                 }
                             }

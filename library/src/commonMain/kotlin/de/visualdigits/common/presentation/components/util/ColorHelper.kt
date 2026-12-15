@@ -9,6 +9,10 @@ import androidx.compose.material3.TextFieldColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import de.visualdigits.common.presentation.components.lcars.LCARS_FIRE_RED
+import de.visualdigits.common.presentation.components.lcars.LCARS_GREY_DARK
+import de.visualdigits.common.presentation.components.lcars.LCARS_GREY_LIGHT
+import de.visualdigits.common.presentation.components.lcars.LCARS_GREY_MEDIUM
 
 
 @Composable
@@ -37,13 +41,13 @@ fun outlinedTextFieldColors(
 
 @Composable
 fun switchBoxColors(): SwitchColors = SwitchDefaults.colors().copy(
-    uncheckedTrackColor = MaterialTheme.colorScheme.secondary,
-    uncheckedThumbColor = MaterialTheme.colorScheme.onSecondary,
-    uncheckedBorderColor = MaterialTheme.colorScheme.onSecondary,
+    uncheckedTrackColor = LCARS_GREY_LIGHT,
+    uncheckedThumbColor = LCARS_GREY_DARK,
+    uncheckedBorderColor = LCARS_GREY_DARK,
 
-    checkedTrackColor = MaterialTheme.colorScheme.onSurface,
-    checkedThumbColor = MaterialTheme.colorScheme.onBackground,
-    checkedBorderColor = MaterialTheme.colorScheme.onSurface
+    checkedTrackColor = LCARS_GREY_MEDIUM,
+    checkedThumbColor = LCARS_FIRE_RED,
+    checkedBorderColor = LCARS_FIRE_RED
 )
 
 val LocalSwitchColors = staticCompositionLocalOf<SwitchColors> {

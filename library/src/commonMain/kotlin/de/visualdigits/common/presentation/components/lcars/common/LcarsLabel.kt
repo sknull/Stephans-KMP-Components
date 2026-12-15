@@ -15,7 +15,8 @@ import de.visualdigits.common.domain.model.lcars.common.VerticalPosition
 @Composable
 fun LcarsLabel(
     modifier: Modifier,
-    label: (@Composable (Color) -> Unit),
+    isHovered: Boolean,
+    label: (@Composable (Color, Boolean) -> Unit),
     labelPadding: Dp,
     labelColor: Color,
     horizontalPosition: HorizontalPosition,
@@ -36,7 +37,7 @@ fun LcarsLabel(
         contentAlignment = BiasAlignment(hBias, vBias
         )
     ) {
-        label(labelColor)
+        label(labelColor, isHovered)
     }
 }
 

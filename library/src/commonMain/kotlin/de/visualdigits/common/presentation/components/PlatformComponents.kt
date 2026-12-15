@@ -15,9 +15,7 @@ import androidx.compose.ui.unit.dp
 import de.visualdigits.common.domain.model.platform.ConnectivityMode
 import de.visualdigits.common.domain.model.ui.FileMode
 import de.visualdigits.common.domain.model.ui.UiPlatform
-import de.visualdigits.common.presentation.model.CommonAction
 import de.visualdigits.common.presentation.model.PlatformScrollbarStyle
-import de.visualdigits.common.presentation.model.ScrollIntent
 import de.visualdigits.common.presentation.model.defaultScrollbarStyle
 import kotlinx.io.Sink
 import kotlinx.io.Source
@@ -73,6 +71,8 @@ expect fun Modifier.platformFocus(
 @Composable
 expect fun PlatformFileChooser(
     label: String? = null,
+    labelColor: Color = MaterialTheme.colorScheme.onSurface,
+    labelColorHovered: Color = MaterialTheme.colorScheme.onSurface,
     buttonTextStyle: TextStyle = MaterialTheme.typography.labelMedium,
     buttonTextAlign: TextAlign = TextAlign.Center,
     title: String,
@@ -80,11 +80,12 @@ expect fun PlatformFileChooser(
     options: List<String> = listOf(),
     buttonShape: Shape = MaterialTheme.shapes.extraSmall,
     buttonColor: Color = MaterialTheme.colorScheme.surface,
+    buttonColorHovered: Color = MaterialTheme.colorScheme.surface,
     buttonWidth: Dp = 120.dp,
     buttonHeight: Dp = 50.dp,
     leadingIcon: Painter? = null,
     leadingIconTint: Color = MaterialTheme.colorScheme.onSurface,
-    toolTip: String? = null,
+    leadingIconTintHovered: Color = MaterialTheme.colorScheme.onBackground,
     startDirectory: Path,
     onCancel: (() -> Unit)? = null,
     onOkSource: ((String, Source) -> Unit)? = null,
@@ -94,6 +95,8 @@ expect fun PlatformFileChooser(
 @Composable
 expect fun PlatformFileSaver(
     label: String? = null,
+    labelColor: Color = MaterialTheme.colorScheme.onSurface,
+    labelColorHovered: Color = MaterialTheme.colorScheme.onSurface,
     labelSaveButton: String? = null,
     buttonTextStyle: TextStyle = MaterialTheme.typography.labelMedium,
     buttonTextAlign: TextAlign = TextAlign.Center,
@@ -103,11 +106,12 @@ expect fun PlatformFileSaver(
     suggestedFileName: String,
     buttonShape: Shape = MaterialTheme.shapes.extraSmall,
     buttonColor: Color = MaterialTheme.colorScheme.surface,
+    buttonColorHovered: Color = MaterialTheme.colorScheme.surface,
     buttonWidth: Dp = 120.dp,
     buttonHeight: Dp = 50.dp,
     leadingIcon: Painter? = null,
     leadingIconTint: Color = MaterialTheme.colorScheme.onSurface,
-    toolTip: String? = null,
+    leadingIconTintHovered: Color = MaterialTheme.colorScheme.onBackground,
     startDirectory: Path,
     onCancel: (() -> Unit)? = null,
     onOk: (String, Sink) -> Unit

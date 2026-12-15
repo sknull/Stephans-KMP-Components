@@ -3,8 +3,11 @@ package de.visualdigits.common.presentation.components
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.painter.Painter
@@ -14,7 +17,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import co.touchlab.kermit.Logger
 import de.visualdigits.common.domain.model.ui.FileMode
-import de.visualdigits.common.presentation.components.button.IndicatorButton
+import de.visualdigits.common.presentation.components.button.SimpleButton
 import kotlinx.io.Buffer
 import kotlinx.io.Source
 import kotlinx.io.files.Path
@@ -22,6 +25,8 @@ import kotlinx.io.files.Path
 @Composable
 actual fun PlatformFileChooser(
     label: String?,
+    labelColor: Color,
+    labelColorHovered: Color,
     buttonTextStyle: TextStyle,
     buttonTextAlign: TextAlign,
     title: String,
@@ -29,11 +34,12 @@ actual fun PlatformFileChooser(
     options: List<String>,
     buttonShape: Shape,
     buttonColor: Color,
+    buttonColorHovered: Color,
     buttonWidth: Dp,
     buttonHeight: Dp,
     leadingIcon: Painter?,
     leadingIconTint: Color,
-    toolTip: String?,
+    leadingIconTintHovered: Color,
     startDirectory: Path,
     onCancel: (() -> Unit)?,
     onOkSource: ((String, Source) -> Unit)?,
@@ -72,17 +78,21 @@ actual fun PlatformFileChooser(
         }
     }
 
-    IndicatorButton(
-        modifier = Modifier,
-        width = buttonWidth,
-        height = buttonHeight,
-        text = label,
-        textStyle = buttonTextStyle,
-        textAlign = buttonTextAlign,
-        shape = buttonShape,
-        buttonColor = buttonColor,
+    SimpleButton(
+        modifier = Modifier
+            .clip(buttonShape)
+            .width(buttonWidth)
+            .height(buttonHeight),
+        color = buttonColor,
+        colorHovered = buttonColorHovered,
+        label = label,
+        labelStyle = buttonTextStyle,
+        labelAlign = buttonTextAlign,
+        labelColor = labelColor,
+        labelColorHovered = labelColorHovered,
         leadingIcon = leadingIcon,
         leadingIconTint = leadingIconTint,
+        leadingIconTintHovered = leadingIconTintHovered,
     ) {
         launcher.launch("*/*")
     }

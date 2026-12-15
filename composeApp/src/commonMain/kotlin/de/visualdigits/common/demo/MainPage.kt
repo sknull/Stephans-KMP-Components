@@ -2,7 +2,6 @@ package de.visualdigits.common.demo
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,7 +21,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ModifierInfo
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -42,11 +40,9 @@ import de.visualdigits.common.presentation.components.lcars.LCARS_FIRE_RED
 import de.visualdigits.common.presentation.components.lcars.LCARS_GREY_DARK
 import de.visualdigits.common.presentation.components.lcars.LCARS_GREY_LIGHT
 import de.visualdigits.common.presentation.components.lcars.LCARS_GREY_MEDIUM
-import de.visualdigits.common.presentation.components.lcars.bracket.LcarsBracket
 import de.visualdigits.common.presentation.components.lcars.bracket.LcarsBracketCard
 import de.visualdigits.common.presentation.components.lcars.button.LcarsButton
 import de.visualdigits.common.presentation.components.lcars.clock.LcarsClockFace
-import de.visualdigits.common.presentation.components.lcars.clock.lcarsClockFaceModifier
 import de.visualdigits.common.presentation.components.lcars.container.LcarsCollapsibleBox
 import de.visualdigits.common.presentation.components.lcars.elbow.LcarsElbow
 import de.visualdigits.common.presentation.components.lcars.titlebar.LcarsTitleBar
@@ -55,7 +51,6 @@ import stephans_kmp_components.composeapp.generated.resources.Antonio_Bold
 import stephans_kmp_components.composeapp.generated.resources.Antonio_Light
 import stephans_kmp_components.composeapp.generated.resources.Antonio_Regular
 import stephans_kmp_components.composeapp.generated.resources.Res
-import stephans_kmp_components.composeapp.generated.resources.digital_dream_skew_fat
 
 @Composable
 fun MainPage(
@@ -293,7 +288,7 @@ fun MainPage(
                         color = LCARS_GREY_LIGHT,
                         label = "button 1",
                         labelColor = LCARS_GREY_DARK,
-                        onClick = {}
+                        onAction = {}
                     )
                     LcarsButton(
                         modifier = Modifier.width(100.dp),
@@ -301,7 +296,7 @@ fun MainPage(
                         label = "button 2",
                         labelAlignment = Alignment.BottomEnd,
                         labelColor = LCARS_GREY_DARK,
-                        onClick = {}
+                        onAction = {}
                     )
 
                     LcarsButton(
@@ -310,7 +305,7 @@ fun MainPage(
                         label = "button 1",
                         labelColor = LCARS_GREY_DARK,
                         leftCap = false,
-                        onClick = {}
+                        onAction = {}
                     )
                     LcarsButton(
                         modifier = Modifier.width(100.dp),
@@ -319,7 +314,7 @@ fun MainPage(
                         labelAlignment = Alignment.BottomEnd,
                         labelColor = LCARS_GREY_DARK,
                         leftCap = false,
-                        onClick = {}
+                        onAction = {}
                     )
 
                     LcarsButton(
@@ -328,7 +323,7 @@ fun MainPage(
                         label = "button 1",
                         labelColor = LCARS_GREY_DARK,
                         rightCap = false,
-                        onClick = {}
+                        onAction = {}
                     )
                     LcarsButton(
                         modifier = Modifier.width(100.dp),
@@ -337,7 +332,7 @@ fun MainPage(
                         labelAlignment = Alignment.BottomEnd,
                         labelColor = LCARS_GREY_DARK,
                         rightCap = false,
-                        onClick = {}
+                        onAction = {}
                     )
 
                     LcarsButton(
@@ -347,7 +342,7 @@ fun MainPage(
                         labelColor = LCARS_GREY_DARK,
                         leftCap = false,
                         rightCap = false,
-                        onClick = {}
+                        onAction = {}
                     )
                     LcarsButton(
                         modifier = Modifier.width(100.dp),
@@ -357,7 +352,7 @@ fun MainPage(
                         labelColor = LCARS_GREY_DARK,
                         leftCap = false,
                         rightCap = false,
-                        onClick = {}
+                        onAction = {}
                     )
                 }
 
@@ -384,7 +379,7 @@ fun MainPage(
                 LcarsCollapsibleBox(
                     modifier = Modifier.width(300.dp),
                     color = LCARS_GREY_MEDIUM,
-                    label = { labelColor ->
+                    label = { labelColor, _, _ ->
                         Text(
                             text = "Click Me!",
                             color = labelColor,
@@ -522,7 +517,7 @@ fun DemoBox(labelPosition: ElbowLabelPosition) {
                         arcOffsetY = 70.dp,
                         elbowDirection = direction,
                         outerCap = true,
-                        label = { labelColor ->
+                        label = { labelColor, _ ->
                             Text(
                                 text = "Hello",
                                 color = labelColor,

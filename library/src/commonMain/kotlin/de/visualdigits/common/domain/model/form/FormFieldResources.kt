@@ -12,6 +12,7 @@ data class FormFieldResources(
     val fieldHeight: Dp = Dp.Unspecified,
     val textStyle: TextStyle,
     val iconTint: Color,
+    val iconTintHovered: Color = iconTint,
     val shape: Shape,
     val focusedBorderColor: Color,
     val unfocusedBorderColor: Color,

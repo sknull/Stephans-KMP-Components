@@ -1,6 +1,7 @@
 package de.visualdigits.common.presentation.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -102,7 +103,7 @@ fun PlatformVerticalScrollbarBox(
             PlatformVerticalScrollbar(
                 interactionSource = interactionSource,
                 modifier = scrollbarModifier
-                    .fillMaxHeight()
+//                    .fillMaxHeight()
                     .width(10.dp)
                     .align(Alignment.CenterEnd),
                 style = LocalPlatformScrollbarStyle.current,

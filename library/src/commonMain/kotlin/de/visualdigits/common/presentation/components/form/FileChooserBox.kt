@@ -58,14 +58,14 @@ fun <K : FieldKey<K>, FK : FieldKey<FK>> FileChooserBox(
                 PlatformFileChooser(
                     buttonTextStyle = MaterialTheme.typography.bodySmall,
                     buttonTextAlign = TextAlign.Start,
-                    buttonWidth = 30.dp,
-                    buttonHeight = 30.dp,
                     title = when (fileMode) {
                         FileMode.DIRECTORIES_ONLY -> fileChooserResources.titleDirectories
                         FileMode.FILES_ONLY -> fileChooserResources.titleFiles
                     },
                     fileMode = fileMode,
                     buttonColor = Color.Transparent,
+                    buttonWidth = 30.dp,
+                    buttonHeight = 30.dp,
                     leadingIcon = fileChooserResources.iconFolder,
                     leadingIconTint = formFieldResources.iconTint,
                     startDirectory = (fieldState.currentValue as? Path) ?: fieldState.fieldDescriptor.startDirectory(

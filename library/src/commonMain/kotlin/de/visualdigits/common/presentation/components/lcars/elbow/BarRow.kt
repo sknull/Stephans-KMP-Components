@@ -19,11 +19,12 @@ import de.visualdigits.common.presentation.components.lcars.common.LcarsLabel
 
 @Composable
 fun BarRow(
+    isHovered: Boolean,
     arcOffsetX: Dp,
     arcOffsetY: Dp,
     labelPosition: ElbowLabelPosition,
     outerCap: Boolean = false,
-    label: (@Composable (Color) -> Unit)? = null,
+    label: (@Composable (Color, Boolean) -> Unit)? = null,
     labelPadding: Dp,
     labelColor: Color,
     flipX: Boolean,
@@ -41,6 +42,7 @@ fun BarRow(
                     start = if (flipX) paddingCap else 0.dp,
                     end = if (flipX) 0.dp else paddingCap
                 ),
+                isHovered = isHovered,
                 label = label,
                 labelPadding = labelPadding,
                 labelColor = labelColor,

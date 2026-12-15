@@ -53,6 +53,7 @@ fun IndicatorButton(
     text: String? = null,
     maxLines: Int = 1,
     textColor: Color = MaterialTheme.colorScheme.onSurface,
+    textColorHovered: Color = MaterialTheme.colorScheme.onBackground,
     textColorDisabled: Color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.2f),
     textStyle: TextStyle = MaterialTheme.typography.labelMedium,
     textAlign: TextAlign = TextAlign.Center,
@@ -72,12 +73,12 @@ fun IndicatorButton(
     leadingImage: (@Composable () -> Unit)? = null,
     leadingIcon: Painter? = null,
     leadingIconTint: Color = MaterialTheme.colorScheme.onSurface,
-    leadingIconTintHovered: Color = MaterialTheme.colorScheme.onSurface,
+    leadingIconTintHovered: Color = MaterialTheme.colorScheme.onBackground,
     leadingIconModifier: Modifier = Modifier,
     leadingIconTintDisabled: Color = leadingIconTint.copy(alpha = 0.5f),
     trailingIcon: Painter? = null,
     trailingIconTint: Color = MaterialTheme.colorScheme.onSurface,
-    trailingIconTintHovered: Color = MaterialTheme.colorScheme.onSurface,
+    trailingIconTintHovered: Color = MaterialTheme.colorScheme.onBackground,
     trailingIconModifier: Modifier = Modifier,
     trailingIconTintDisabled: Color = trailingIconTint.copy(alpha = 0.5f),
     enabled: Boolean = true,
@@ -99,8 +100,10 @@ fun IndicatorButton(
         .height(height)
     if (enabled) {
         indicatorModifier = indicatorModifier
-            .conditional(isHoverable) { hoverable(interactionSource = interactionSource) }
-            .conditional(isHoverable) { pointerHoverIcon(PointerIcon.Hand) }
+            .conditional(isHoverable) {
+                hoverable(interactionSource = interactionSource)
+                    .pointerHoverIcon(PointerIcon.Hand)
+            }
             .platformFocus(onClick)
             .conditional(onClick != null) {
                 clickable(
@@ -161,7 +164,7 @@ fun IndicatorButton(
                     modifier = leadingIconModifier,
                     painter = leadingIcon,
                     contentDescription = null,
-                    tint = if (enabled) if (isHovered) leadingIconTintHovered else leadingIconTint else leadingIconTintDisabled
+                    tint = if (enabled) (if (isHovered) leadingIconTintHovered else leadingIconTint) else leadingIconTintDisabled
                 )
                 if (hasContent) Spacer(Modifier.width(space))
             } else if (leadingImage != null) {
@@ -179,7 +182,7 @@ fun IndicatorButton(
                     overflow = if (maxLines == 1) TextOverflow.Ellipsis else TextOverflow.Clip,
                     softWrap = maxLines > 1,
                     style = textStyle,
-                    color = if (enabled) textColor else textColorDisabled,
+                    color = if (enabled) (if(isHovered) textColorHovered else textColor) else textColorDisabled,
                 )
             } else if (content != null) {
                 content()
@@ -191,7 +194,7 @@ fun IndicatorButton(
                     modifier = trailingIconModifier,
                     painter = trailingIcon,
                     contentDescription = null,
-                    tint = if (enabled) if(isHovered) trailingIconTintHovered else trailingIconTint else trailingIconTintDisabled
+                    tint = if (enabled) (if(isHovered) trailingIconTintHovered else trailingIconTint) else trailingIconTintDisabled
                 )
             }
         }

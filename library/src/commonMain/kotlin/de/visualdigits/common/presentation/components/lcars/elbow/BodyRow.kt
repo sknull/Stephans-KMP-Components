@@ -25,9 +25,10 @@ import de.visualdigits.common.presentation.components.util.conditional
 @Composable
 fun ColumnScope.BodyRow(
     modifier: Modifier,
+    isHovered: Boolean,
     arcOffsetX: Dp,
     labelPosition: ElbowLabelPosition,
-    label: (@Composable (Color) -> Unit)? = null,
+    label: (@Composable (Color, Boolean) -> Unit)? = null,
     labelPadding: Dp,
     labelColor: Color,
     flipX: Boolean,
@@ -52,7 +53,7 @@ fun ColumnScope.BodyRow(
                 val inner = labelPosition == ElbowLabelPosition.VERTICAL_INNER
                 val horizontalPosition = if (inner != flipX) HorizontalPosition.RIGHT else HorizontalPosition.LEFT
                 val verticalPosition = if (flipY) VerticalPosition.TOP else VerticalPosition.BOTTOM
-                LcarsLabel(labelModifier, label, labelPadding, labelColor, horizontalPosition, verticalPosition)
+                LcarsLabel(labelModifier, isHovered, label, labelPadding, labelColor, horizontalPosition, verticalPosition)
             } else Spacer(labelModifier)
         }
         val contentBox = @Composable {

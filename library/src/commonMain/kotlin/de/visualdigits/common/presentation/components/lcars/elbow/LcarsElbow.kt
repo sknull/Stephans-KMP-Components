@@ -47,7 +47,7 @@ fun LcarsElbow(
     elbowColor: Color = LCARS_GREY_LIGHT,
     elbowColorHover: Color = LCARS_FIRE_RED,
 
-    label: (@Composable (Color) -> Unit)? = null,
+    label: (@Composable (Color, Boolean) -> Unit)? = null,
     labelPosition: ElbowLabelPosition = ElbowLabelPosition.HORIZONTAL_BOTTOM,
     labelPadding: Dp = 5.dp,
     labelColor: Color = LCARS_GREY_DARK,
@@ -113,6 +113,7 @@ fun LcarsElbow(
             labelColor = finalLabelColor,
             onAction = onAction,
             interactionSource = interactionSource,
+            isHovered = isHovered,
             contentHoverable = contentHoverable,
             content = content
         )

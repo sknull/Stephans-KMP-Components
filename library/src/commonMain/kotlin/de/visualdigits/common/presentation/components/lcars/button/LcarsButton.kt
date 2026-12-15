@@ -40,14 +40,16 @@ fun LcarsButton(
     modifier: Modifier = Modifier,
     width: Dp = Dp.Unspecified,
     height: Dp = 30.dp,
-    color: Color,
+    color: Color = LCARS_GREY_LIGHT,
+    colorHover: Color = LCARS_FIRE_RED,
     label: String,
     labelAlignment: Alignment = Alignment.BottomStart,
-    labelColor: Color,
+    labelColor: Color = LCARS_GREY_DARK,
+    labelColorHover: Color = Color.White,
     leftCap: Boolean = true,
     rightCap: Boolean = true,
     isHoveredParent: Boolean = false,
-    onClick: () -> Unit,
+    onAction: () -> Unit,
 ) {
     val lcarsResources = LocalLcarsResources.current
 
@@ -56,7 +58,8 @@ fun LcarsButton(
         width = width,
         height = height,
         color = color,
-        label = { finalLabelColor ->
+        colorHover = colorHover,
+        label = { finalLabelColor, _ ->
             Text(
                 text = label.uppercase(),
                 color = finalLabelColor,
@@ -67,10 +70,11 @@ fun LcarsButton(
         },
         labelAlignment = labelAlignment,
         labelColor = labelColor,
+        labelColorHover = labelColorHover,
         leftCap = leftCap,
         rightCap = rightCap,
         isHoveredParent = isHoveredParent,
-        onAction = onClick,
+        onAction = onAction,
     )
 }
 
@@ -81,7 +85,7 @@ fun LcarsButton(
     height: Dp = 30.dp,
     color: Color = LCARS_GREY_LIGHT,
     colorHover: Color = LCARS_FIRE_RED,
-    label: @Composable (Color) -> Unit,
+    label: @Composable (Color, Boolean) -> Unit,
     labelAlignment: Alignment = Alignment.BottomStart,
     labelColor: Color = LCARS_GREY_DARK,
     labelColorHover: Color = Color.White,
@@ -113,7 +117,7 @@ fun LcarsButton(
             LcarsEndCap(
                 modifier = Modifier
                     .width(height / 2f)
-                    .fillMaxHeight(),
+                    .height(height),
                 color = finalColor,
                 capSize = height,
                 position = HorizontalPosition.LEFT
@@ -123,7 +127,7 @@ fun LcarsButton(
         Box(
             modifier = Modifier
                 .weight(1f)
-                .fillMaxHeight()
+                .height(height)
                 .background(finalColor)
                 .padding(
                     top = if (labelAlignment.isTop()) 5.dp else 0.dp,
@@ -133,14 +137,14 @@ fun LcarsButton(
                 ),
             contentAlignment = labelAlignment
         ) {
-            label(finalLabelColor)
+            label(finalLabelColor, isHovered)
         }
 
         if (rightCap) {
             LcarsEndCap(
                 modifier = Modifier
                     .width(height / 2f)
-                    .fillMaxHeight(),
+                    .height(height),
                 color = finalColor,
                 capSize = height,
                 position = HorizontalPosition.RIGHT

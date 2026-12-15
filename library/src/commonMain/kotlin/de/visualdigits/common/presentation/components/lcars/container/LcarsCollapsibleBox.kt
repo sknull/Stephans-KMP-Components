@@ -10,7 +10,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import de.visualdigits.common.domain.model.lcars.common.HorizontalPosition
 import de.visualdigits.common.domain.model.lcars.elbow.ElbowDirection
 import de.visualdigits.common.domain.model.lcars.elbow.ElbowLabelPosition
 import de.visualdigits.common.presentation.components.lcars.LCARS_GREY_LIGHT
@@ -20,19 +19,20 @@ import de.visualdigits.common.presentation.components.lcars.elbow.LcarsElbow
 @Composable
 fun LcarsCollapsibleBox(
     modifier: Modifier = Modifier,
+    modifierCollapsed: Modifier = modifier,
     color: Color = LCARS_GREY_LIGHT,
 
-    label: @Composable (Color) -> Unit,
+    label: @Composable (Color, Boolean, Boolean) -> Unit,
     labelColor: Color,
 
     isExpanded: Boolean,
     onStateChange: (Boolean) -> Unit,
 
+    contentModifier: Modifier = Modifier,
     content: @Composable () -> Unit
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val isHovered by interactionSource.collectIsHoveredAsState()
-
     if (isExpanded) {
         LcarsElbow(
             modifier = modifier
@@ -45,17 +45,19 @@ fun LcarsCollapsibleBox(
             arcOffsetY = 30.dp,
             elbowDirection = ElbowDirection.TOP_LEFT,
             outerCap = true,
-            label = label,
+            label = { labelColor, isHovered -> label(labelColor, isHovered, isExpanded) },
             labelPosition = ElbowLabelPosition.HORIZONTAL_BOTTOM,
             isHoveredParent = isHovered,
             onAction = { onStateChange(false) },
+            contentModifier = contentModifier,
             content = content
         )
     } else {
         LcarsButton(
-            modifier = modifier.fillMaxWidth(),
+            modifier = modifierCollapsed
+                .fillMaxWidth(),
             color = color,
-            label = label,
+            label = { labelColor, isHovered -> label(labelColor, isHovered, isExpanded) },
             labelAlignment = Alignment.BottomEnd,
             labelColor = labelColor,
             isHoveredParent = isHovered,

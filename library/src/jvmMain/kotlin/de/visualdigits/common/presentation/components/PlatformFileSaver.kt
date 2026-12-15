@@ -1,7 +1,10 @@
 package de.visualdigits.common.presentation.components
 
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.painter.Painter
@@ -10,7 +13,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import co.touchlab.kermit.Logger
 import de.visualdigits.common.domain.model.ui.FileMode
-import de.visualdigits.common.presentation.components.button.IndicatorButton
+import de.visualdigits.common.presentation.components.button.SimpleButton
 import kotlinx.io.Sink
 import kotlinx.io.asSink
 import kotlinx.io.buffered
@@ -22,6 +25,8 @@ import javax.swing.filechooser.FileNameExtensionFilter
 @Composable
 actual fun PlatformFileSaver(
     label: String?,
+    labelColor: Color,
+    labelColorHovered: Color,
     labelSaveButton: String?,
     buttonTextStyle: TextStyle,
     buttonTextAlign: TextAlign,
@@ -31,11 +36,12 @@ actual fun PlatformFileSaver(
     suggestedFileName: String,
     buttonShape: Shape,
     buttonColor: Color,
+    buttonColorHovered: Color,
     buttonWidth: Dp,
     buttonHeight: Dp,
     leadingIcon: Painter?,
     leadingIconTint: Color,
-    toolTip: String?,
+    leadingIconTintHovered: Color,
     startDirectory: Path,
     onCancel: (() -> Unit)?,
     onOk: (String, Sink) -> Unit
@@ -66,17 +72,21 @@ actual fun PlatformFileSaver(
         approveButtonText = labelSaveButton
     }
 
-    IndicatorButton(
-        modifier = Modifier,
-        width = buttonWidth,
-        height = buttonHeight,
-        text = label,
-        textStyle = buttonTextStyle,
-        textAlign = buttonTextAlign,
-        buttonColor = buttonColor,
-        shape = buttonShape,
+    SimpleButton(
+        modifier = Modifier
+            .clip(buttonShape)
+            .width(buttonWidth)
+            .height(buttonHeight),
+        color = buttonColor,
+        colorHovered = buttonColorHovered,
+        label = label,
+        labelStyle = buttonTextStyle,
+        labelAlign = buttonTextAlign,
+        labelColor = labelColor,
+        labelColorHovered = labelColorHovered,
         leadingIcon = leadingIcon,
         leadingIconTint = leadingIconTint,
+        leadingIconTintHovered = leadingIconTintHovered,
     ) {
         val result = chooser.showOpenDialog(null)
         if (result == JFileChooser.APPROVE_OPTION) {

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -18,6 +19,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
 import de.visualdigits.common.domain.model.configuration.AbstractConfiguration
 import de.visualdigits.common.domain.model.configuration.AbstractFieldDescriptor
@@ -31,7 +33,7 @@ import de.visualdigits.common.domain.model.ui.UiPlatform
 import de.visualdigits.common.domain.model.ui.UiText
 import de.visualdigits.common.presentation.components.PlatformVerticalScrollbarBox
 import de.visualdigits.common.presentation.components.androidPlatform
-import de.visualdigits.common.presentation.components.button.IndicatorButton
+import de.visualdigits.common.presentation.components.button.SimpleButton
 import de.visualdigits.common.presentation.components.container.OutlinedGroupBox
 import de.visualdigits.common.presentation.components.util.conditional
 import de.visualdigits.common.presentation.model.CommonAction
@@ -143,24 +145,28 @@ fun <K : FieldKey<K>, FK : FieldKey<FK>> ConfigurationEditForm(
                         Spacer(Modifier.weight(1f))
                     }
 
-                    IndicatorButton(
-                        width = 50.dp,
-                        height = 50.dp,
-                        buttonColor = formResources.buttonColor,
-                        shape = formResources.buttonShape,
+                    SimpleButton(
+                        modifier = Modifier
+                            .clip(formResources.buttonShape)
+                            .size(50.dp),
+                        color = formResources.buttonColor,
+                        colorHovered = formResources.buttonColorHovered,
                         leadingIcon = formResources.iconCancel,
                         leadingIconTint = formFieldResources.iconTint,
-                        onClick = onCancelClick
+                        leadingIconTintHovered = formFieldResources.iconTintHovered,
+                        onAction = onCancelClick
                     )
 
-                    IndicatorButton(
-                        width = 50.dp,
-                        height = 50.dp,
-                        buttonColor = formResources.buttonColor,
-                        shape = formResources.buttonShape,
+                    SimpleButton(
+                        modifier = Modifier
+                            .clip(formResources.buttonShape)
+                            .size(50.dp),
+                        color = formResources.buttonColor,
+                        colorHovered = formResources.buttonColorHovered,
                         leadingIcon = formResources.iconOk,
                         leadingIconTint = formFieldResources.iconTint,
-                        onClick = onOkClick
+                        leadingIconTintHovered = formFieldResources.iconTintHovered,
+                        onAction = onOkClick
                     )
                 }
             })

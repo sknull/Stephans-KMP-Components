@@ -19,11 +19,12 @@ fun ElbowLayout(
     arcOffsetY: Dp,
     outerCap: Boolean = false,
     labelPosition: ElbowLabelPosition,
-    label: (@Composable (Color) -> Unit)? = null,
+    label: (@Composable (Color, Boolean) -> Unit)? = null,
     labelPadding: Dp,
     labelColor: Color,
     onAction: (() -> Unit)? = null,
     interactionSource: MutableInteractionSource,
+    isHovered: Boolean,
     contentHoverable: Boolean = false,
     content: (@Composable () -> Unit)?
 ) {
@@ -36,6 +37,7 @@ fun ElbowLayout(
         if (flipY) { 
             BodyRow(
                 modifier = modifier,
+                isHovered = isHovered,
                 arcOffsetX = arcOffsetX,
                 labelPosition = labelPosition,
                 label = label,
@@ -50,6 +52,7 @@ fun ElbowLayout(
                 content = content
             )
             BarRow(
+                isHovered = isHovered,
                 arcOffsetX = arcOffsetX,
                 arcOffsetY = arcOffsetY,
                 labelPosition = labelPosition,
@@ -63,6 +66,7 @@ fun ElbowLayout(
         }
         else { 
             BarRow(
+                isHovered = isHovered,
                 arcOffsetX = arcOffsetX,
                 arcOffsetY = arcOffsetY,
                 labelPosition = labelPosition,
@@ -75,6 +79,7 @@ fun ElbowLayout(
             )
             BodyRow(
                 modifier = modifier,
+                isHovered = isHovered,
                 arcOffsetX = arcOffsetX,
                 labelPosition = labelPosition,
                 label = label,
